@@ -8,7 +8,7 @@ function labelNilai(arr) {
 
     return hasil
 }
-console.log(labelNilai([80, 60, 75]) )
-console.log(labelNilai([75, 75, 75]) )
-console.log(labelNilai([]) )
-console.log(labelNilai([-75]) )
+console.log(labelNilai([80, 60, 75]) ) //Case Normal > 80, 75  Lulus
+console.log(labelNilai([75, 75, 75]) ) // Case semua Lulus > [ 'Lulus', 'Lulus', 'Lulus' ]
+console.log(labelNilai([]) ) //Case Array kosong > []
+console.log(labelNilai([-75]) ) //Case nilai negatif > Tidak Lulus
