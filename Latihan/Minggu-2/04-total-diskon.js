@@ -1,7 +1,8 @@
-function totalDiskon(arr){
-    let hargaBarang = arr.filter((h) => h > 20000).map((h) => h * 0.1)
-
-    return hargaBarang.reduce((t, n) => t + n, 0)
+function totalDiskon(hargaBarang) {
+  return hargaBarang
+    .filter((h) => h > 20000)
+    .map((h) => Math.floor(h * 0.1))
+    .reduce((total, diskon) => total + diskon, 0);
 }
 
 console.log(totalDiskon([10000, 25000, 5000, 40000])) // TEST NORMAL = 6500
