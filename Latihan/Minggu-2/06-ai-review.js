@@ -38,6 +38,8 @@ console.log(
 
 console.log(ringkasanBelanja(belanja)); // Array Asli
 
+console.log(belanja); // harusnya urutan tetap: Pensil, Buku, Penghapus
+
 console.log(
   ringkasanBelanja([
     { nama: "Pulpen", harga: 6000, jumlah: 3 },
