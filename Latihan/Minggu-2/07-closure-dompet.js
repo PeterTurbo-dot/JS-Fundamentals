@@ -35,19 +35,19 @@ console.log("")
 
 console.log("CASE SALDO PAS")
 const dompetCun = buatDompet(200000);
-console.log(dompetCun.ambil(200000)); // 200000
+console.log(dompetCun.ambil(200000)); // 200000  ← output 0
 console.log("")
 console.log("")
 
 console.log("CASE Nominal yang diambil lebih dari Saldo")
 const dompetGun = buatDompet(2000);
-console.log(dompetGun.ambil(300000)); // 200000
+console.log(dompetGun.ambil(300000)); // 200000  ← output "Saldo tidak cukup"
 console.log("")
 console.log("")
 
 console.log("Case Nominal 0 dan Negatif")
 const dompetLer = buatDompet(0);
-console.log(dompetLer.tambah(-1000)); // -1000
+console.log(dompetLer.tambah(-1000)); // -1000   ← output "Nominal tidak valid"
 console.log("")
 console.log("")
 
