@@ -6,14 +6,14 @@ const belanja = [
 
 function ringkasanBelanja(keranjang) {
   const totalItem = keranjang.reduce((sum, item) => sum + item.jumlah, 0 );
-  if (totalItem === 0) {
+  if (keranjang.length === 0) {
     return { totalItem : 0, totalHarga : 0, barangTermahal : null };
   }
   const totalHarga = keranjang.reduce(
       (total, b) => total + b.harga * b.jumlah,
       0,
     );
-    const urut = keranjang.sort((a, b) => b.harga - a.harga);
+    const urut = keranjang.sort((a, b) => b.harga - a.harga).slice(0, 3);
     const barangTermahal = urut[0].nama;
     return { totalItem, totalHarga, barangTermahal };
 }
@@ -24,7 +24,7 @@ console.log(
     { nama: "Selotip", harga: 5000, jumlah: 5 }, 
     { nama: "Penggaris", harga: 3000, jumlah: 4 }, 
   ]),
-); // Keranjang Normal
+); // keranjang normal → harusnya { totalItem: 12, totalHarga: 43000, barangTermahal: 'Selotip' }
 
 console.log(ringkasanBelanja([])); // Keranjang Kosong -> Hasilnya Tidak ada belanja
 
@@ -33,11 +33,10 @@ console.log(
     { nama: "Pulpen", harga: 6000, jumlah: 3 },
     { nama: "Selotip", harga: 5000, jumlah: 5 },
     { nama: "Penggaris", harga: 6000, jumlah: 4 }])
-); // Keranjang yang 2 barang harganya sama
+); // Keranjang yang 2 barang harganya sama -> harusnya { totalItem: 12, totalHarga: 67000, barangTermahal: 'Pulpen' }
 
-console.log(
-  ringkasanBelanja(belanja)
-); // Array Asli
+
+console.log(belanja); // Array Asli
 
 /*
 
