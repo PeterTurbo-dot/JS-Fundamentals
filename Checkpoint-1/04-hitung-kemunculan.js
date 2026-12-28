@@ -1,11 +1,5 @@
 function hitungKemunculan(arr, target){
-    let jumlahTarget = 0;
-    for(let i = 0; i < arr.length; i++) {
-        if(arr[i] === target) {
-            jumlahTarget++
-        }
-    }
-    return jumlahTarget
+    return arr.filter((n) => n === target).reduce((h) => h + 1, 0)
 }
 
 console.log(hitungKemunculan([2, 5, 2, 8, 2], 2)) // Normal case, Target hasilnya 3
