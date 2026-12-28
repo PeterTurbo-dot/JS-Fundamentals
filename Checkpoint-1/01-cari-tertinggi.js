@@ -7,7 +7,7 @@ function cariTertinggi(arr) {
       return tertinggi
     }
     return n
-  })
+  }, arr[0])
 }
 
 console.log(cariTertinggi([70, 85, 60])); // harusnya 85
