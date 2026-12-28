@@ -1,11 +1,5 @@
 function hitungGenap(arr){
-    let simpanNilai = 0;
-    for(let i = 0; i < arr.length; i++) {
-        if(arr[i] % 2 === 0){
-            simpanNilai++;
-        }
-    }
-    return simpanNilai;
+    return arr.filter((n) => n % 2 === 0).reduce((celengan) => celengan + 1, 0)
 }
 
 console.log(hitungGenap([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // normal → harusnya 5
