@@ -7,7 +7,7 @@ const murid = [
 ];
 
 function top3Lulus(arr) {
-    return arr.filter((m) => m.nilai >= 75).sort((a, b) => a - b).slice(0, 3).map((m) => m.nama);
+    return arr.filter((m) => m.nilai >= 75).sort((a, b) => a.nilai - b.nilai).slice(0, 3).map((m) => m.nama);
 }
 
 console.log(top3Lulus(murid)) // normal → harusnya [ 'Budi', 'Dodi', 'Euis' ]
@@ -30,5 +30,5 @@ console.log(top3Lulus([
   { nama: "Nana", nilai: 95 },
   { nama: "Oki", nilai: 80 },
   { nama: "Putu", nilai: 90 },
-])); // nilai sama → harusnya [ 'Mira', 'Nana', 'Oki' ], mungkin kita karena dapat mira pertama, jadi next nilai 80 nya di skip
-console.log(murid); 
+])); // nilai sama → harusnya [ 'Mira', 'Nana', 'Putu' ]
+console.log(murid); // Harusnya object murid tidak berubah
