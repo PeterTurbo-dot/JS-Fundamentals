@@ -1,10 +1,5 @@
 function adaAngka(arr, target) {
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] === target) {
-      return true;
-    }
-  }
-  return false;
+  return arr.some(angka => angka === target)
 }
 
 console.log(adaAngka([4, 7, 2], 2)); // Harusnya True
