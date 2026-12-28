@@ -2,13 +2,12 @@ function cariTertinggi(arr) {
   if (arr.length === 0) {
     return null;
   }
-  let tertinggi = arr[0];
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] > tertinggi) {
-      tertinggi = arr[i];
+  return arr.reduce((tertinggi, n) => {
+    if(tertinggi > n) {
+      return tertinggi
     }
-  }
-  return tertinggi;
+    return n
+  })
 }
 
 console.log(cariTertinggi([70, 85, 60])); // harusnya 85
