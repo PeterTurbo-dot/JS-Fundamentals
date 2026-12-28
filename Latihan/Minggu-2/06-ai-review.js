@@ -42,7 +42,7 @@ console.log(belanja); // Array Asli
 
 Bug 1:
 Harusnya kalau keranjang nya kosong return { totalItem: 0, totalHarga: 0, barangTermahal: null }, 
-Tapi hanya return 0
+Tapi terjadi crash (TypeError)
 Penyebabnya tidak ada validasi, jadi tambahkan If Else untuk cek totalItem
 
 Bug 2:
