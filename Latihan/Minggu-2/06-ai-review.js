@@ -13,7 +13,7 @@ function ringkasanBelanja(keranjang) {
       (total, b) => total + b.harga * b.jumlah,
       0,
     );
-    const urut = keranjang.sort((a, b) => b.harga - a.harga).slice(0, 3);
+    const urut = keranjang.slice(0, 3).sort((a, b) => b.harga - a.harga);
     const barangTermahal = urut[0].nama;
     return { totalItem, totalHarga, barangTermahal };
 }
@@ -49,5 +49,10 @@ Bug 2:
 Harusnya Nilai keranjang diambil dari jumlah item yang dibeli
 Tapi nilai totalItem diambil dari jumlah tipe barang yang dibeli bukan jumlahBarang yang dibeli
 Penyebabnya baris 1 pada fungsi pada variabel totalItem
+
+Bug 3:
+Harusnya array asli tidak berubah
+Tapi kita malah ngubah array asli
+Penyebanya tidak menggunakan slice
 
 */
