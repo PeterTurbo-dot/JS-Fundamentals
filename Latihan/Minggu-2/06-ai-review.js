@@ -13,7 +13,7 @@ function ringkasanBelanja(keranjang) {
       (total, b) => total + b.harga * b.jumlah,
       0,
     );
-    const urut = keranjang.slice(0, 3).sort((a, b) => b.harga - a.harga);
+    const urut = keranjang.slice().sort((a, b) => b.harga - a.harga);
     const barangTermahal = urut[0].nama;
     return { totalItem, totalHarga, barangTermahal };
 }
@@ -36,7 +36,16 @@ console.log(
 ); // Keranjang yang 2 barang harganya sama -> harusnya { totalItem: 12, totalHarga: 67000, barangTermahal: 'Pulpen' }
 
 
-console.log(belanja); // Array Asli
+console.log(ringkasanBelanja(belanja)); // Array Asli
+
+console.log(
+  ringkasanBelanja([
+    { nama: "Pulpen", harga: 6000, jumlah: 3 },
+    { nama: "Selotip", harga: 5000, jumlah: 5 },
+    { nama: "Penggaris", harga: 6000, jumlah: 4 },
+    { nama: "Spidol", harga: 10000, jumlah: 6 },
+])
+);
 
 /*
 
