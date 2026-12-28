@@ -1,5 +1,5 @@
 function hitungGenap(arr){
-    return arr.filter((n) => n % 2 === 0).reduce((celengan) => celengan + 1, 0)
+    return arr.filter((n) => n % 2 === 0).reduce((h) => h + 1, 0)
 }
 
 console.log(hitungGenap([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // normal → harusnya 5
