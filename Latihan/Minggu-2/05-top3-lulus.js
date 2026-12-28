@@ -30,5 +30,5 @@ console.log(top3Lulus([
   { nama: "Nana", nilai: 95 },
   { nama: "Oki", nilai: 80 },
   { nama: "Putu", nilai: 90 },
-])); // nilai sama → harusnya [ 'Mira', 'Nana', 'Putu' ]
+])); // nilai sama → harusnya [ 'Nana', 'Putu', 'Mira' ]
 console.log(murid); // Harusnya object murid tidak berubah
