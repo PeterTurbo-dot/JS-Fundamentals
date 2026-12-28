@@ -7,7 +7,7 @@ const murid = [
 ];
 
 function top3Lulus(arr) {
-    return arr.filter((m) => m.nilai >= 75).sort((a, b) => a.nilai - b.nilai).slice(0, 3).map((m) => m.nama);
+    return arr.filter((m) => m.nilai >= 75).sort((a, b) => b.nilai - a.nilai).slice(0, 3).map((m) => m.nama);
 }
 
 console.log(top3Lulus(murid)) // normal → harusnya [ 'Budi', 'Dodi', 'Euis' ]
