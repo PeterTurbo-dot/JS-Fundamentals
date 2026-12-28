@@ -5,11 +5,17 @@ const belanja = [
 ];
 
 function ringkasanBelanja(keranjang) {
-  const totalItem = keranjang.length;
-  const totalHarga = keranjang.reduce((total, b) => total + b.harga * b.jumlah, 0);
-  const urut = keranjang.sort((a, b) => b.harga - a.harga);
-  const barangTermahal = urut[0].nama;
-  return { totalItem, totalHarga, barangTermahal };
+  const totalItem = keranjang.reduce((sum, item) => sum + item.jumlah, 0 );
+  if (totalItem === 0) {
+    return { totalItem : 0, totalHarga : 0, barangTermahal : null };
+  }
+  const totalHarga = keranjang.reduce(
+      (total, b) => total + b.harga * b.jumlah,
+      0,
+    );
+    const urut = keranjang.sort((a, b) => b.harga - a.harga);
+    const barangTermahal = urut[0].nama;
+    return { totalItem, totalHarga, barangTermahal };
 }
 
 console.log(
@@ -44,6 +50,5 @@ Bug 2:
 Harusnya Nilai keranjang diambil dari jumlah item yang dibeli
 Tapi nilai totalItem diambil dari jumlah tipe barang yang dibeli bukan jumlahBarang yang dibeli
 Penyebabnya baris 1 pada fungsi pada variabel totalItem
-
 
 */
