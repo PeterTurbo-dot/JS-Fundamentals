@@ -1,0 +1,49 @@
+const belanja = [
+  { nama: "Pensil", harga: 2000, jumlah: 3 }, 
+  { nama: "Buku", harga: 5000, jumlah: 4 },
+  { nama: "Penghapus", harga: 3000, jumlah: 2 },
+];
+
+function ringkasanBelanja(keranjang) {
+  const totalItem = keranjang.length;
+  const totalHarga = keranjang.reduce((total, b) => total + b.harga * b.jumlah, 0);
+  const urut = keranjang.sort((a, b) => b.harga - a.harga);
+  const barangTermahal = urut[0].nama;
+  return { totalItem, totalHarga, barangTermahal };
+}
+
+console.log(
+  ringkasanBelanja([
+    { nama: "Pulpen", harga: 2000, jumlah: 3 },
+    { nama: "Selotip", harga: 5000, jumlah: 5 }, 
+    { nama: "Penggaris", harga: 3000, jumlah: 4 }, 
+  ]),
+); // Keranjang Normal
+
+console.log(ringkasanBelanja([])); // Keranjang Kosong -> Hasilnya Tidak ada belanja
+
+console.log(
+  ringkasanBelanja([
+    { nama: "Pulpen", harga: 6000, jumlah: 3 },
+    { nama: "Selotip", harga: 5000, jumlah: 5 },
+    { nama: "Penggaris", harga: 6000, jumlah: 4 }])
+); // Keranjang yang 2 barang harganya sama
+
+console.log(
+  ringkasanBelanja(belanja)
+); // Array Asli
+
+/*
+
+Bug 1:
+Harusnya kalau keranjang nya kosong return { totalItem: 0, totalHarga: 0, barangTermahal: null }, 
+Tapi hanya return 0
+Penyebabnya tidak ada validasi, jadi tambahkan If Else untuk cek totalItem
+
+Bug 2:
+Harusnya Nilai keranjang diambil dari jumlah item yang dibeli
+Tapi nilai totalItem diambil dari jumlah tipe barang yang dibeli bukan jumlahBarang yang dibeli
+Penyebabnya baris 1 pada fungsi pada variabel totalItem
+
+
+*/
