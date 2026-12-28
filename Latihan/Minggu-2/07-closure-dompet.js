@@ -1,52 +1,56 @@
 function buatDompet(saldoAwal) {
+  let saldo = saldoAwal;
   return {
     tambah: function (nominal) {
       if (nominal > 0) {
-        saldoAwal += nominal;
-        return saldoAwal;
+        saldo += nominal;
+        return saldo;
       }
-      console.log("Nominal tidak valid");
+      if (nominal <= 0) {
+        return "Nominal tidak valid, " + "Saldo Sekarang : " + saldo;;
+      }
     },
     ambil: function (nominal) {
-      if (nominal <= saldoAwal) {
-        saldoAwal -= nominal;
-        return saldoAwal;
-      } else if (nominal < 0) {
-        console.log("Nominal tidak valid");
+      if (nominal <= 0) {
+        return "Nominal tidak valid, " + "Saldo Sekarang : " + saldo;;
+      } else if (nominal > saldo) {
+        return "Saldo tidak cukup, " + "Saldo Sekarang : " + saldo;
       }
-      console.log("Saldo tidak cukup, " + "Saldo Sekarang : " + saldoAwal);
+      saldo -= nominal;
+      return saldo;
     },
     cekSaldo: function () {
-      return saldoAwal;
+      return saldo;
     },
   };
 }
-//Case Normal
-// const dompetRey = buatDompet(100000);
-// dompetRey.tambah(50000);    // 150000
-// dompetRey.ambil(30000);     // 120000
-// dompetRey.ambil(500000);    // "Saldo tidak cukup"
-// dompetRey.cekSaldo();       // 120000
+console.log("CASE NORMAL")
+const dompetRey = buatDompet(100000);
+console.log(dompetRey.tambah(50000)); // 150000
+console.log(dompetRey.ambil(30000)); // 120000
+console.log(dompetRey.ambil(500000)); // "Saldo tidak cukup"
+console.log(dompetRey.cekSaldo()); // 120000
+console.log("")
+console.log("")
 
-//Case Saldo Pas
-// const dompetCun = buatDompet(200000);
-// dompetCun.ambil(200000); // 200000
-// dompetCun.cekSaldo(); // 0
-// console.log(dompetCun.cekSaldo());
+console.log("CASE SALDO PAS")
+const dompetCun = buatDompet(200000);
+console.log(dompetCun.ambil(200000)); // 200000
+console.log("")
+console.log("")
 
+console.log("CASE Nominal yang diambil lebih dari Saldo")
+const dompetGun = buatDompet(2000);
+console.log(dompetGun.ambil(300000)); // 200000
+console.log("")
+console.log("")
 
-//CASE Nominal yang diambil lebih dari Saldo
-// const dompetGun = buatDompet(2000);
-// dompetGun.ambil(300000); // 200000
-// dompetGun.cekSaldo(); // 2000
-// console.log(dompetGun.cekSaldo());
+console.log("Case Nominal 0 dan Negatif")
+const dompetLer = buatDompet(0);
+console.log(dompetLer.tambah(-1000)); // -1000
+console.log("")
+console.log("")
 
-
-//Case Nominal 0 dan Negatif
-// const dompetLer = buatDompet(0);
-// dompetLer.tambah(-1000); // -1000
-// dompetLer.cekSaldo(); // 0
-// console.log(dompetLer.cekSaldo());
-
+console.log("Case Undefined")
 //Akses nilai dari luar
-// console.log(dompetRey.saldo)
+console.log(dompetRey.saldo)
