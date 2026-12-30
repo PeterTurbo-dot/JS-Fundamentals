@@ -2,6 +2,9 @@ export function buatDompet(saldoAwal) {
   let saldo = saldoAwal;
   return {
     tambah: function (nominal) {
+      if (Number.isNaN(nominal)) {
+        throw new Error("Nominal tidak valid");
+      }
       if (nominal <= 0) {
         throw new Error("Nominal tidak valid");
       }
@@ -9,6 +12,9 @@ export function buatDompet(saldoAwal) {
       return saldo;
     },
     ambil: function (nominal) {
+      if (Number.isNaN(nominal)) {
+        throw new Error("Nominal tidak valid");
+      }
       if (nominal <= 0) {
         throw new Error("Nominal tidak valid");
       } else if (nominal > saldo) {
