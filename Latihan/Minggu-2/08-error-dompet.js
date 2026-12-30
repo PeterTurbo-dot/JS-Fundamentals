@@ -49,6 +49,7 @@ console.log("");
 // console.log("CASE Nominal yang diambil lebih dari Saldo")
 const dompetGun = buatDompet(2000);
 console.log(coba(() => dompetGun.ambil(300000))); // output : "Error: Saldo tidak cukup"
+console.log(dompetGun.cekSaldo()); // saldo tetap setelah gagal → harusnya 2000
 console.log("");
 console.log("");
 
