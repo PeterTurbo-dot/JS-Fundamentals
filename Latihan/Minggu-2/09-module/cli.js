@@ -9,13 +9,14 @@ let jawaban = "";
 while (jawaban !== "keluar") {
   jawaban = await rl.question("Mau ambil berapa? ");
   if (jawaban !== "keluar") {
+    const nominal = Number(jawaban);
     try {
-      const nominal = dompet.ambil(Number(jawaban));
+      const saldoSekarang = dompet.ambil(nominal);
       console.log(
-        "✅ Berhasil Ambil " + jawaban + ". Saldo Sekarang: " + nominal,
+        "✅ Berhasil Ambil " + nominal + ". Saldo Sekarang: " + saldoSekarang,
       );
     } catch (error) {
-      console.log("❌ Gagal Ambil : " + error.message);
+      console.log("❌ Gagal ambil " + nominal + ": " + error.message);
     }
   }
 }
