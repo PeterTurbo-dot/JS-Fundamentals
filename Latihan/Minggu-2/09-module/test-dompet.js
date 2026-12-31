@@ -12,6 +12,7 @@ const dompet = buatDompet(100000);
 console.log(coba(() => dompet.tambah(NaN))); // Expected Output : Error: Nominal tidak valid
 console.log(coba(() => dompet.cekSaldo())); // Expected Output : 100000
 console.log(coba(() => dompet.ambil(NaN))); // Expected Output : Error: Nominal tidak valid
+console.log(coba(() => dompet.cekSaldo())); // Expected Output : 100000
 
 console.log("")
 console.log("")
