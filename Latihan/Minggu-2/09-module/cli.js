@@ -12,7 +12,7 @@ while (jawaban !== "keluar") {
     try {
       const nominal = dompet.ambil(Number(jawaban));
       console.log(
-        "✅ Berhasil Ambil " + nominal + ". Saldo Sekarang: " + nominal,
+        "✅ Berhasil Ambil " + jawaban + ". Saldo Sekarang: " + nominal,
       );
     } catch (error) {
       console.log("❌ Gagal Ambil : " + error.message);
